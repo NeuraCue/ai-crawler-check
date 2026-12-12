@@ -1,0 +1,36 @@
+name: AI Crawler Access Check
+description: Fail a deploy when robots.txt or a firewall shuts out GPTBot, ClaudeBot, PerplexityBot, Googlebot or other AI crawlers.
+author: NeuraCue LLC
+branding:
+  icon: eye
+  color: purple
+inputs:
+  site:
+    description: The site to check, e.g. example.com or https://staging.example.com
+    required: true
+  fail_on:
+    description: "search (default): fail when a search crawler is blocked; all: any crawler; none: report only; or a comma-separated list of crawler tokens"
+    required: false
+    default: search
+  fail_on_live:
+    description: Also fail when the home page refuses a crawler's user agent but lets a browser in
+    required: false
+    default: "false"
+  live:
+    description: Fetch the home page as each crawler. Set to false to read robots.txt and llms.txt only
+    required: false
+    default: "true"
+  timeout:
+    description: Per-request timeout in milliseconds
+    required: false
+    default: "8000"
+outputs:
+  passed:
+    description: "true when no watched crawler is blocked"
+  blocked:
+    description: Comma-separated tokens of the crawlers that failed
+  report:
+    description: The full report as JSON
+runs:
+  using: node24
+  main: dist/action.js

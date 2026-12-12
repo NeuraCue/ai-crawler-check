@@ -1,0 +1,60 @@
+{
+  "name": "@nodellgraph/ai-crawler-check",
+  "version": "0.1.0",
+  "description": "Check which AI crawlers (GPTBot, ClaudeBot, PerplexityBot, Googlebot and more) a site's robots.txt and firewall let in, plus its llms.txt. CLI, GitHub Action and library.",
+  "keywords": [
+    "robots.txt",
+    "llms.txt",
+    "ai crawlers",
+    "gptbot",
+    "claudebot",
+    "perplexitybot",
+    "geo",
+    "generative engine optimization",
+    "seo",
+    "github-action"
+  ],
+  "homepage": "https://github.com/NeuraCue/ai-crawler-check#readme",
+  "bugs": "https://github.com/NeuraCue/ai-crawler-check/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/NeuraCue/ai-crawler-check.git"
+  },
+  "license": "MIT",
+  "author": "NeuraCue LLC (https://nodellgraph.ai)",
+  "type": "module",
+  "bin": {
+    "ai-crawler-check": "dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist/cli.js",
+    "dist/index.js",
+    "dist/types",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs && tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

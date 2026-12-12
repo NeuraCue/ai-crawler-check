@@ -1,0 +1,7 @@
+node_modules/
+dist/types/
+dist/cli.js
+dist/index.js
+coverage/
+*.log
+.DS_Store
