@@ -5,3 +5,4 @@ dist/index.js
 coverage/
 *.log
 .DS_Store
+.idea/
