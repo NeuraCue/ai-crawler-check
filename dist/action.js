@@ -264,7 +264,7 @@ async function fetchUrl(start, options) {
 }
 
 // src/version.ts
-var VERSION = true ? "0.1.0" : "0.0.0-dev";
+var VERSION = true ? "0.1.1" : "0.0.0-dev";
 var REPO_URL = "https://github.com/NeuraCue/ai-crawler-check";
 var WEB_TOOL_URL = "https://nodellgraph.ai/tools/ai-crawler-check";
 var USER_AGENT = `ai-crawler-check/${VERSION} (+${REPO_URL})`;

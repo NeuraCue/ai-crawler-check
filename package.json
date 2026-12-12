@@ -1,6 +1,6 @@
 {
   "name": "@nodellgraph/ai-crawler-check",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Check which AI crawlers (GPTBot, ClaudeBot, PerplexityBot, Googlebot and more) a site's robots.txt and firewall let in, plus its llms.txt. CLI, GitHub Action and library.",
   "keywords": [
     "robots.txt",
